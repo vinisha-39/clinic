@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8f8f8;
+  color: #222222;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Visible keyboard focus everywhere, per accessibility requirements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #e4b63f;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background-color: #e4b63f;
+  color: #222222;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  background: #222222;
+  color: #f8f8f8;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+@layer utilities {
+  .container-clinic {
+    @apply mx-auto w-full max-w-8xl px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-mustard-600;
+  }
+  .heading-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .heading-underline::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 0.08em;
+    height: 0.32em;
+    background-color: #e4b63f;
+    opacity: 0.45;
+    border-radius: 999px;
+    z-index: -1;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-charcoal-800 px-7 py-3.5 text-sm sm:text-base font-semibold text-warmwhite shadow-soft transition-all duration-300 hover:bg-mustard-400 hover:text-charcoal-900 hover:shadow-button active:scale-[0.97];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill border-2 border-charcoal-800 bg-transparent px-7 py-3.5 text-sm sm:text-base font-semibold text-charcoal-800 transition-all duration-300 hover:bg-charcoal-800 hover:text-warmwhite active:scale-[0.97];
+  }
+  .btn-mustard {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-mustard-400 px-7 py-3.5 text-sm sm:text-base font-semibold text-charcoal-900 shadow-button transition-all duration-300 hover:bg-charcoal-800 hover:text-warmwhite active:scale-[0.97];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
